@@ -1,4 +1,3 @@
-cat > resources/views/components/layouts/app.blade.php <<'EOF'
 @props(['title' => 'Home'])
 
 <!DOCTYPE html>
@@ -21,4 +20,3 @@ cat > resources/views/components/layouts/app.blade.php <<'EOF'
     <x-footer />
 </body>
 </html>
-EOF
