@@ -1,32 +1,36 @@
-<x-layouts.app title="Students">
-    <h1>Students</h1>
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
+<x-layouts.app title="Courses">
+    <h1>Courses</h1>
+    <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
     <table>
         <thead>
             <tr>
                 <th>ID</th>
                 <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
+                <th>Duration</th>
+                <th>Fee</th>
+                <th>Difficulty</th>
+                <th>Active</th>
                 <th>Actions</th>
             </tr>
         </thead>
         <tbody>
-            @forelse($students as $student)
+            @forelse($courses as $course)
                 <tr>
-                    <td>{{ $student->id }}</td>
-                    <td>{{ $student->name }}</td>
-                    <td>{{ $student->email }}</td>
-                    <td>{{ $student->phone }}</td>
+                    <td>{{ $course->id }}</td>
+                    <td>{{ $course->name }}</td>
+                    <td>{{ $course->duration }} weeks</td>
+                    <td>{{ number_format($course->fee, 2) }}</td>
+                    <td>{{ $course->difficulty }}</td>
+                    <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
                     <td>
-                        <a href="{{ route('students.show', $student) }}">View</a>
-                        <a href="{{ route('students.edit', $student) }}">Edit</a>
-                        <x-delete-form :action="route('students.destroy', $student)" />
+                        <a href="{{ route('courses.show', $course) }}">View</a>
+                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
+                        <x-delete-form :action="route('courses.destroy', $course)" />
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5">No students found.</td>
+                    <td colspan="7">No courses found.</td>
                 </tr>
             @endforelse
         </tbody>
